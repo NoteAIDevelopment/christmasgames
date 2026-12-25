@@ -1,0 +1,284 @@
+# BUILD: CHRISTMAS FAMILY GAMES HUB
+
+Build a complete, polished, mobile-first Christmas Family Games website.
+
+This is a private family entertainment platform designed for Christmas Day. Family members should be able to join using a username and a Christmas emoji avatar, then access a collection of interactive games and compete against each other.
+
+The application must be functional, not just a visual prototype.
+
+## 1. DESIGN REQUIREMENTS
+
+I want a clean, professionally designed interface.
+
+STRICT DESIGN RULES:
+- Font: Arial throughout the entire application.
+- Absolutely NO gradients anywhere.
+- NO Lucide icons.
+- NO generic icon libraries.
+- NO AI-generated-looking UI.
+- NO excessive emojis throughout the interface. Emojis are reserved primarily for player avatars and game content.
+- NO unnecessary animations or decorative elements.
+- NO glassmorphism.
+- NO excessive rounded cards.
+- NO generic AI dashboard layouts.
+
+Use CSS, typography, borders and carefully considered spacing to create visual hierarchy.
+
+### Colour palette
+- Background: Deep evergreen (#071B14).
+- Secondary background: #10271E.
+- Card background: #163328.
+- Primary green: #21834B.
+- Christmas red: #B92D35.
+- Gold: #D9AD52.
+- Primary text: #F5F3E9.
+- Secondary text: #AAB9AE.
+
+Use solid colours only.
+
+The interface should feel like a professionally designed Christmas game platform, not a generic SaaS application.
+
+## 2. LANDING PAGE / JOIN EXPERIENCE
+
+The first page must be extremely simple.
+
+When somebody visits the website, they should see a welcoming Christmas-themed screen.
+
+The main purpose is to get them into the games.
+
+### Layout
+
+- Christmas Games branding.
+- Welcoming heading: "Welcome to Christmas!"
+- Supporting text: "Your family's Christmas games start here."
+- Username input.
+- Christmas avatar selection.
+- Prominent "Let's Play" button.
+
+### Username
+
+Users must enter a display name.
+
+Requirements:
+- Minimum 2 characters.
+- Maximum 20 characters.
+- Trim unnecessary whitespace.
+- Prevent empty submissions.
+- Validate usernames server-side.
+- Display an appropriate error if a username is already in use.
+
+### Christmas avatar selection
+
+Below the username field, display a selection of Christmas-themed emoji avatars.
+
+Examples:
+- 🎅
+- 🎄
+- ⛄
+- 🦌
+- 🎁
+- ❄️
+- 🧑‍🎄
+- 🔔
+- 🍪
+- 🐧
+- 🧝
+- ⭐
+
+Users must select one before continuing.
+
+Make the selection visually obvious with a solid border and background change.
+
+### Joining process
+
+When the user clicks "Let's Play":
+
+1. Validate their username and avatar.
+2. Send the information to a Next.js API route.
+3. Save the player in MongoDB.
+4. Create a persistent player session.
+5. Redirect them to the games menu.
+
+The username and avatar must persist across page refreshes and subsequent visits.
+
+Do not rely exclusively on localStorage for player identity.
+
+## 3. MONGODB DATABASE
+
+Use the existing MongoDB setup if one exists.
+
+Create a players collection.
+
+Suggested document:
+
+{
+  "_id": "ObjectId",
+  "username": "Jack",
+  "avatar": "🎅",
+  "createdAt": "Date",
+  "lastActiveAt": "Date",
+  "sessionTokenHash": "string",
+  "totalPoints": 0,
+  "gamesPlayed": 0
+}
+
+Requirements:
+- Unique username constraint.
+- Server-side validation.
+- Secure session handling.
+- Store hashed session tokens rather than raw tokens.
+- Update lastActiveAt when appropriate.
+- Never expose session tokens or sensitive database information to the client.
+
+Do not allow users to modify their points through client-side requests.
+
+## 4. GAMES MENU
+
+After successfully joining, redirect the user to the main games dashboard.
+
+This is the central page of the application.
+
+### Header
+- Christmas Games branding.
+- Current player's emoji avatar.
+- Username.
+- Personal points total.
+
+### Welcome section
+
+"Good to see you, {username}!"
+
+"Ready for some Christmas competition?"
+
+### Games section
+
+Display available games in a carefully designed responsive grid/list.
+
+Initially create the following game cards:
+
+1. Christmas Quiz
+   Test your Christmas knowledge.
+
+2. Higher or Lower
+   Guess whether the next number is higher or lower.
+
+3. Emoji Christmas
+   Decode Christmas films, songs and phrases.
+
+4. Guess The Family Member
+   Identify family members from clues.
+
+5. Christmas Picture Round
+   Identify what is shown in each picture.
+
+6. Family Feud
+   Guess the family's most popular answers.
+
+Each card should have:
+- Game name.
+- Short description.
+- Game-specific visual treatment.
+- Availability status.
+- Play button.
+
+Games should be stored in a way that allows more games to be added later.
+
+Do not make cards that look identical apart from their titles.
+
+## 5. NAVIGATION
+
+Create a simple bottom navigation bar on mobile:
+
+- Home
+- Games
+- Leaderboard
+- Profile
+
+Use text labels and simple CSS-based indicators rather than icon libraries.
+
+On desktop, adapt the navigation appropriately.
+
+## 6. LEADERBOARD
+
+Create a dedicated leaderboard page.
+
+Display:
+- Overall player rankings.
+- Player avatars.
+- Usernames.
+- Total points.
+- Games played.
+
+Highlight the top three positions.
+
+The leaderboard must retrieve real data from MongoDB.
+
+## 7. PROFILE
+
+Allow players to:
+- View their username.
+- View their selected avatar.
+- Change their avatar.
+- View their points.
+- View games played.
+
+Do not allow users to edit their points.
+
+## 8. RESPONSIVENESS
+
+Mobile is the primary target.
+
+The application must:
+- Work properly on modern mobile browsers.
+- Have comfortable touch targets.
+- Avoid horizontal scrolling.
+- Use appropriate spacing.
+- Adapt to tablets and desktops.
+
+## 9. TECHNICAL REQUIREMENTS
+
+Use:
+- Next.js App Router.
+- TypeScript.
+- Tailwind CSS where appropriate.
+- MongoDB native Node.js driver if already configured.
+- API routes for database operations.
+
+Before creating anything:
+1. Inspect the existing project structure.
+2. Identify the existing MongoDB connection.
+3. Identify existing dependencies and conventions.
+4. Preserve existing functionality.
+5. Avoid unnecessary dependency installations.
+
+Do not replace working infrastructure without a reason.
+
+## 10. IMPLEMENTATION EXPECTATIONS
+
+This must be a working application.
+
+Do not:
+- Create buttons that do nothing.
+- Use fake leaderboard data.
+- Hardcode player information.
+- Pretend database operations succeeded.
+- Leave major functionality as TODOs.
+- Build a static mockup instead of the actual application.
+
+Implement the database, API routes, session handling and frontend together.
+
+Prioritise the following implementation order:
+
+1. Landing page and player registration.
+2. MongoDB persistence.
+3. Persistent player sessions.
+4. Games dashboard.
+5. Leaderboard.
+6. Profile page.
+7. Responsive refinements.
+
+Once implemented, test the complete registration flow, including page refreshes, duplicate usernames, invalid inputs and session persistence.
+
+The final result should feel like a bespoke Christmas family gaming platform that somebody would genuinely enjoy using on Christmas Day.
+
+**IMPORTANT: Follow the design restrictions throughout the entire application. No gradients, no Lucide, no generic AI-generated UI patterns, and Arial everywhere.**
