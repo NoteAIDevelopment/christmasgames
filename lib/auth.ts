@@ -1,7 +1,7 @@
 import { createHash, randomBytes } from "crypto";
 import { cookies } from "next/headers";
 import { Collection, ObjectId } from "mongodb";
-import { getDatabase } from "./mongodb";
+import { ensurePlayerIndexes, getDatabase } from "./mongodb";
 
 export type Player = {
   _id?: ObjectId;
@@ -24,6 +24,7 @@ export function createSessionToken() {
 
 export async function getPlayersCollection(): Promise<Collection<Player>> {
   const db = await getDatabase();
+  await ensurePlayerIndexes(db);
   return db.collection<Player>("players");
 }
 
